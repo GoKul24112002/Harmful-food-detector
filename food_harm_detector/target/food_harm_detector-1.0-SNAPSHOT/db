@@ -1,0 +1,126 @@
+
+DROP DATABASE IF EXISTS db;
+CREATE DATABASE db;
+
+USE db;
+
+-- Drop the table if it exists to avoid conflicts
+DROP TABLE IF EXISTS harmful_ingredients;
+
+-- Create the table with the correct structure
+CREATE TABLE harmful_ingredients (
+    id INT PRIMARY KEY AUTO_INCREMENT,
+    ingredient_name VARCHAR(100) NOT NULL UNIQUE,
+    permitted_limit DOUBLE NOT NULL
+);
+
+
+
+
+CREATE TABLE microplastic (
+    id INT PRIMARY KEY AUTO_INCREMENT,
+    ingredient_name VARCHAR(100),
+    avgmin DOUBLE,
+    avgmax DOUBLE
+);
+
+
+
+
+-- Insert harmful ingredients with permitted limits
+INSERT INTO harmful_ingredients (ingredient_name, permitted_limit) VALUES
+('Sodium Nitrite', 50),         -- 50 mg
+('MSG', 1200),                  -- 1200 mg
+('Artificial Sweeteners', 40),  -- 40 mg
+('High Fructose Corn Syrup', 25),
+('Hydrogenated Oils', 2),
+('Potassium Bromate', 0.02),
+('microplastic', 0.02),
+('High density polyethylene', 2915),
+('Low density polyethylene', 2845),
+('Polyethylene terephthalate', 1713),
+('Polypropylene', 2950),
+('Polystyrene', 3024),
+('Polyvinyl chloride', 1427),
+('Polyurethane', 3298),
+('Nylon', 3298),
+('Aspartame', 50);
+
+CREATE TABLE ftir_characteristic_peaks (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    polymer_name VARCHAR(100),
+    peak_cm INT,
+    assignment VARCHAR(255),
+    reference_info TEXT
+);
+
+INSERT INTO ftir_characteristic_peaks (polymer_name, peak_cm, assignment, reference_info)
+VALUES 
+    ('High density polyethylene ', 2915, 'C-H stretching', 'Nishikida and Coates, 2003; Noda et al., 2007; Asensio et al., 2009; Mecozzi et al., 2016; Jung et al., 2018'),
+    ('High density polyethylene (HDPE)', 2845, 'C-H stretching', 'Same as above'),
+    ('High density polyethylene (HDPE)', 1472, 'CH, bending', 'Same as above'),
+    ('High density polyethylene (HDPE)', 1462, 'CH, bending', 'Same as above'),
+    ('High density polyethylene (HDPE)', 730, 'CH, rocking', 'Same as above'),
+    ('High density polyethylene (HDPE)', 717, 'CH₂ rocking', 'Same as above'),
+
+    ('Low density polyethylene (LDPE)', 2915, 'C-H stretching', 'Nishikida and Coates, 2003; Noda et al., 2007'),
+    ('Low density polyethylene (LDPE)', 2845, 'C-H stretching', 'Same as above'),
+    ('Low density polyethylene (LDPE)', 1467, 'CH, bending', 'Same as above'),
+    ('Low density polyethylene (LDPE)', 1462, 'CH, bending', 'Same as above'),
+    ('Low density polyethylene (LDPE)', 1377, 'CH, bending', 'Same as above'),
+    ('Low density polyethylene (LDPE)', 730, 'CH, rocking', 'Same as above'),
+    ('Low density polyethylene (LDPE)', 717, 'CH, rocking', 'Same as above'),
+
+    ('Polyethylene terephthalate (PET)', 1713, 'CO stretching', 'Verleye et al, 2001; Noda et al., 2007; Asensio et al., 2009; Mecozzi et al., 2016; Jung et al., 2018'),
+    ('Polyethylene terephthalate (PET)', 1241, 'C-O stretching', 'Same as above'),
+    ('Polyethylene terephthalate (PET)', 1094, 'C-O stretching', 'Same as above'),
+    ('Polyethylene terephthalate (PET)', 720, 'Aromatic CH out-of-plane bending', 'Same as above'),
+
+    ('Polypropylene (PP)', 2950, 'C-H stretching', 'Verleye et al., 2001; Noda et al, 2007; Asensio et al., 2009; Mecozzi et al, 2016; Jung et al, 2018'),
+    ('Polypropylene (PP)', 2915, 'C-H stretching', 'Same as above'),
+    ('Polypropylene (PP)', 2838, 'C-H stretching', 'Same as above'),
+    ('Polypropylene (PP)', 1455, 'CH, bending', 'Same as above'),
+    ('Polypropylene (PP)', 1377, 'CH, bending', 'Same as above'),
+    ('Polypropylene (PP)', 1166, 'CH bending, CH3 rocking', 'Same as above'),
+    ('Polypropylene (PP)', 997, 'C-C stretching', 'Same as above'),
+    ('Polypropylene (PP)', 972, 'CH, rocking, CH, bending', 'Same as above'),
+    ('Polypropylene (PP)', 840, 'CH bending', 'Same as above'),
+    ('Polypropylene (PP)', 808, 'CH, rocking, C-C stretching', 'Same as above'),
+
+    ('Polystyrene (PS)', 3024, 'Aromatic C-H stretching', 'Verleye et al, 2001; Noda et al, 2007; Asensio et al, 2009; Mecozzi et al., 2016; Jung et al, 2018'),
+    ('Polystyrene (PS)', 2847, 'C-H stretching', 'Same as above'),
+    ('Polystyrene (PS)', 1601, 'Aromatic ring stretching', 'Same as above'),
+    ('Polystyrene (PS)', 1492, 'Aromatic ring stretching', 'Same as above'),
+    ('Polystyrene (PS)', 1451, 'CH, bending', 'Same as above'),
+    ('Polystyrene (PS)', 1027, 'Aromatic CH bending', 'Same as above'),
+    ('Polystyrene (PS)', 694, 'Aromatic CH out-of-plane bending', 'Same as above'),
+    ('Polystyrene (PS)', 537, 'Aromatic ring out-of-plane bending', 'Same as above'),
+
+    ('Polyvinyl chloride (PVC)', 1427, 'CH2 bending', 'Beltran and Marcilla, 1997; Verleye et al., 2001; Noda et al., 2007; Jung et al, 2018'),
+    ('Polyvinyl chloride (PVC)', 1331, 'CH bending', 'Same as above'),
+    ('Polyvinyl chloride (PVC)', 1255, 'CH bending', 'Same as above'),
+    ('Polyvinyl chloride (PVC)', 1099, 'C-C stretching', 'Same as above'),
+    ('Polyvinyl chloride (PVC)', 966, 'CH2 rocking', 'Same as above'),
+    ('Polyvinyl chloride (PVC)', 616, 'C-Cl stretching', 'Same as above'),
+
+    ('Polyurethane (PU)', 2865, 'C-H stretching', 'Verleye et al., 2001; Noda et al., 2007; Asefnejad et al, 2011; Jung et al, 2018'),
+    ('Polyurethane (PU)', 1731, 'C=O stretching', 'Same as above'),
+    ('Polyurethane (PU)', 1531, 'C-N stretching', 'Same as above'),
+    ('Polyurethane (PU)', 1451, 'CH2 bending', 'Same as above'),
+    ('Polyurethane (PU)', 1223, 'C(=O)O stretching', 'Same as above'),
+
+    ('Nylon (all polyamides)', 3298, 'N-H stretching', 'Rotter and Ishida, 1992; Verleye et al, 2001; Noda et al, 2007; Mecozzi et al., 2016; Jung et al, 2018'),
+    ('Nylon (all polyamides)', 2932, 'CH stretching', 'Same as above'),
+    ('Nylon (all polyamides)', 2858, 'CH stretching', 'Same as above'),
+    ('Nylon (all polyamides)', 1634, 'C-O stretching', 'Same as above'),
+    ('Nylon (all polyamides)', 1538, 'NH bending, C-N stretching', 'Same as above'),
+    ('Nylon (all polyamides)', 1464, 'CH, bending', 'Same as above'),
+    ('Nylon (all polyamides)', 1372, 'CH, bending', 'Same as above'),
+    ('Nylon (all polyamides)', 1274, 'NH bending, C-N stretching', 'Same as above'),
+    ('Nylon (all polyamides)', 1199, 'CH, bending', 'Same as above'),
+    ('Nylon (all polyamides)', 687, 'NH bending, C=O bending', 'Same as above');
+
+
+commit;
+
+
